@@ -3,8 +3,8 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2611.12406"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv Paper"></a>
-  <a href="https://huggingface.co/REPLACE_WITH_ORG/REAL-Judge"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Model-goldenrod" alt="Hugging Face"></a>
-  <a href="https://modelscope.cn/models/REPLACE_WITH_ORG/REAL-Judge"><img src="https://img.shields.io/badge/ModelScope-Model-624AFF" alt="ModelScope"></a>
+  <a href="https://huggingface.co/XingChen-AGI/Xing-Audio-RealJudge"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Model-goldenrod" alt="Hugging Face"></a>
+  <a href="https://modelscope.cn/models/XingChen-AGI/Xing-Audio-RealJudge"><img src="https://img.shields.io/badge/ModelScope-Model-624AFF" alt="ModelScope"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-007EC6.svg" alt="Apache License 2.0"></a>
 </p>
 
@@ -16,7 +16,7 @@ As text-to-speech (TTS) systems become increasingly intelligible and natural, ev
 
 **REAL** introduces **R**eward modeling through **E**vidence-linked **A**nalysis of **L**ifelikeness in generated speech. Given a shared reference text and two candidate utterances, REAL produces a structured comparison that links local audio spans → perceptual phenomena → affected dimensions → overall preference.
 
-The current study focuses on Chinese speech.
+Limitations: This work represents our initial exploration of reward modeling for generated speech, with a current focus on Chinese speech. There remains room to improve REAL-Judge's generalization, the comprehensiveness of its perceptual analyses, and the reliability of fine-grained evaluation of high-quality speech.
 
 ## 🏗 Architecture Overview
 
@@ -40,6 +40,13 @@ At inference time, the model directly generates the comparison report from the t
   <p><em>Figure 2: REAL-Judge learns dimension-wise analysis and overall preference from evidence-linked reports.</em></p>
 </div>
 
+### REAL-Eval: Two-tier Preference Evaluation
+
+| Tier | Pairs | Focus |
+| --- | ---: | --- |
+| REAL-Eval-Standard | 400 | Chinese pairs from the regular and expressive subsets of SpeechJudge-Eval, covering salient quality and human-likeness differences under monolingual and cross-lingual reference conditions. |
+| REAL-Eval-Fine | 207 | Subtle delivery differences across six application domains, using speech from OmniVoice, Qwen3-TTS-1.7B-Base, VoxCPM2, and CosyVoice3. |
+
 ## 📥 Model Download
 
 REAL-Judge inference loads three components: the MiMo-Audio tokenizer, the MiMo-Audio-7B-Instruct backbone, and the REAL-Judge LoRA adapter.
@@ -48,7 +55,7 @@ REAL-Judge inference loads three components: the MiMo-Audio tokenizer, the MiMo-
 | :--- | :--- | :--- | :--- |
 | MiMo-Audio-Tokenizer | [MiMo-Audio-Tokenizer](https://huggingface.co/XiaomiMiMo/MiMo-Audio-Tokenizer) | [MiMo-Audio-Tokenizer](https://modelscope.cn/models/XiaomiMiMo/MiMo-Audio-Tokenizer) | `pretrained_model/MiMo-Audio-Tokenizer` |
 | MiMo-Audio-7B-Instruct | [MiMo-Audio-7B-Instruct](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct) | [MiMo-Audio-7B-Instruct](https://modelscope.cn/models/XiaomiMiMo/MiMo-Audio-7B-Instruct) | `pretrained_model/MiMo-Audio-7B-Instruct` |
-| REAL-Judge (LoRA) | [REAL-Judge](https://huggingface.co/REPLACE_WITH_ORG/REAL-Judge) | [REAL-Judge](https://modelscope.cn/models/REPLACE_WITH_ORG/REAL-Judge) | `pretrained_model/REAL-Judge` |
+| REAL-Judge (LoRA) | [REAL-Judge](https://huggingface.co/XingChen-AGI/Xing-Audio-RealJudge) | [REAL-Judge](https://modelscope.cn/models/XingChen-AGI/Xing-Audio-RealJudge) | `pretrained_model/REAL-Judge` |
 
 After activating your Python environment, download the models from the repository root:
 
@@ -59,7 +66,7 @@ hf download XiaomiMiMo/MiMo-Audio-Tokenizer \
   --local-dir ./pretrained_model/MiMo-Audio-Tokenizer
 hf download XiaomiMiMo/MiMo-Audio-7B-Instruct \
   --local-dir ./pretrained_model/MiMo-Audio-7B-Instruct
-hf download REPLACE_WITH_ORG/REAL-Judge \
+hf download XingChen-AGI/Xing-Audio-RealJudge REAL-Judge/ \
   --local-dir ./pretrained_model/REAL-Judge
 
 # Or from ModelScope
@@ -67,7 +74,7 @@ modelscope download --model XiaomiMiMo/MiMo-Audio-Tokenizer \
   --local_dir ./pretrained_model/MiMo-Audio-Tokenizer
 modelscope download --model XiaomiMiMo/MiMo-Audio-7B-Instruct \
   --local_dir ./pretrained_model/MiMo-Audio-7B-Instruct
-modelscope download --model REPLACE_WITH_ORG/REAL-Judge \
+modelscope download --model XingChen-AGI/Xing-Audio-RealJudge REAL-Judge/ \
   --local_dir ./pretrained_model/REAL-Judge
 
 # After downloading, the `pretrained_model/` directory should be organized as follows:
@@ -161,7 +168,7 @@ REAL/
 ├── pretrained_model/
 │   ├── MiMo-Audio-Tokenizer/          # Downloaded audio tokenizer
 │   ├── MiMo-Audio-7B-Instruct/        # Downloaded backbone
-│   └── REAL-Judge/                   # Downloaded LoRA adapter
+│   └── REAL-Judge/                   # Downloaded REAL-Judge
 ├── src/
 │   ├── mimo_audio/
 │   │   ├── mimo_audio.py             # Model loading, time markers, and inference
