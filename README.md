@@ -5,6 +5,8 @@
   <a href="https://arxiv.org/abs/2611.12406"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv Paper"></a>
   <a href="https://huggingface.co/XingChen-AGI/Xing-Audio-RealJudge"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Model-goldenrod" alt="Hugging Face"></a>
   <a href="https://modelscope.cn/models/XingChen-AGI/Xing-Audio-RealJudge"><img src="https://img.shields.io/badge/ModelScope-Model-624AFF" alt="ModelScope"></a>
+  <a href="https://huggingface.co/datasets/XingChen-AGI/Xing-Audio-RealEval"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-goldenrod" alt="Hugging Face Dataset"></a>
+  <a href="https://modelscope.cn/datasets/XingChen-AGI/Xing-Audio-RealEval"><img src="https://img.shields.io/badge/ModelScope-Dataset-624AFF" alt="ModelScope Dataset"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-007EC6.svg" alt="Apache License 2.0"></a>
 </p>
 
